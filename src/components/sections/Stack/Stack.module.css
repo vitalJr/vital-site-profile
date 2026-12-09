@@ -1,0 +1,128 @@
+.core {
+  margin-bottom: 28px;
+  padding: 26px 30px 30px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(212, 255, 58, 0.3);
+  background: linear-gradient(160deg, rgba(212, 255, 58, 0.06), transparent 60%), var(--bg-2);
+}
+.coreLabel {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+.coreList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.coreItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    transform 0.3s var(--ease);
+}
+.coreItem:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+}
+.coreName {
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.coreNote {
+  font-size: 11px;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.cell {
+  position: relative;
+  padding: 30px 30px 36px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.4s;
+  overflow: hidden;
+}
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(400px circle at 0% 0%, rgba(212, 255, 58, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.cell:hover::before {
+  opacity: 1;
+}
+.head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.head h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex: 1;
+}
+.items {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.items li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 14.5px;
+  color: var(--text-2);
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background 0.25s,
+    transform 0.3s var(--ease);
+}
+.items li:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1080px) {
+  .coreList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stack {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .core {
+    padding: 22px 18px;
+  }
+  .coreList {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stack {
+    grid-template-columns: 1fr;
+  }
+}

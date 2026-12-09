@@ -1,0 +1,14 @@
+.env
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+playwright-report
+test-results
+.env*.local
+.env
+
+# Personal CV PDFs (may contain private data; the site now generates /[lang]/cv)
+/Vital_Camilo_CV_2026.pdf
+/public/Vital_Camilo_CV_2026.pdf

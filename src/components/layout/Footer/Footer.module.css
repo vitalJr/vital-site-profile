@@ -1,0 +1,30 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  overflow: hidden;
+}
+.inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.top:hover {
+  color: var(--accent);
+}
+.giant {
+  margin-top: 30px;
+  font-size: clamp(64px, 17.5vw, 270px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.78;
+  white-space: nowrap;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}

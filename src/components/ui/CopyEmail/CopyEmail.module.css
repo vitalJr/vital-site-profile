@@ -1,0 +1,38 @@
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 26px 28px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    transform 0.5s var(--ease),
+    background 0.3s;
+}
+.copy:hover {
+  background: #e0ff6b;
+  transform: translateY(-4px);
+}
+.label {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.email {
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  word-break: break-all;
+}
+
+@media (max-width: 1080px) {
+  .copy {
+    grid-column: 1 / -1;
+  }
+}

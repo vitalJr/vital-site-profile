@@ -1,0 +1,12 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-2);
+  margin-bottom: 26px;
+}
+.rule {
+  width: 48px;
+  height: 1px;
+  background: var(--line-2);
+}

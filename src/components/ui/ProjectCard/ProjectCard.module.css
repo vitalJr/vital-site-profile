@@ -1,0 +1,101 @@
+.project {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  overflow: hidden;
+  transition:
+    border-color 0.4s,
+    transform 0.5s var(--ease);
+}
+.project:hover {
+  border-color: var(--line-2);
+  transform: translateY(-6px);
+}
+.link:hover {
+  border-color: rgba(212, 255, 58, 0.4);
+}
+.visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 14px),
+    radial-gradient(120% 120% at 100% 100%, rgba(212, 255, 58, 0.1), transparent 55%), var(--surface);
+  overflow: hidden;
+}
+.num {
+  position: absolute;
+  left: 22px;
+  bottom: -0.18em;
+  font-size: clamp(96px, 10vw, 150px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  transition:
+    -webkit-text-stroke-color 0.4s,
+    transform 0.6s var(--ease);
+}
+.project:hover .num {
+  -webkit-text-stroke-color: var(--accent);
+  transform: translateY(-6px);
+}
+.lines {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  display: grid;
+  gap: 7px;
+  width: 38%;
+}
+.lines i {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.lines i:nth-child(1) {
+  width: 100%;
+}
+.lines i:nth-child(2) {
+  width: 72%;
+}
+.lines i:nth-child(3) {
+  width: 46%;
+  background: rgba(212, 255, 58, 0.5);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  padding: 24px 24px 26px;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.summary {
+  color: var(--text-2);
+  font-size: 15px;
+  flex: 1;
+}
+.cta {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.link .cta {
+  color: var(--accent);
+}
