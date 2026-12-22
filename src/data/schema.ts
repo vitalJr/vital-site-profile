@@ -60,6 +60,15 @@ export const learningSchema = z.object({
   courses: z.array(courseSchema),
 });
 
+/** A local screenshot served from public/images/projects/, with its real pixel size (prevents layout shift). */
+export const projectImageSchema = z.object({
+  src: z
+    .string()
+    .regex(/^\/images\/projects\/[a-z0-9-]+\.(webp|png|jpg|jpeg|avif)$/, "Expected /images/projects/<file>"),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
 export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   tags: z.array(z.string()),
@@ -69,6 +78,8 @@ export const projectSchema = z.object({
   /** true when a case study page exists at /[lang]/work/[slug]. */
   caseStudy: z.boolean().default(false),
   status: z.enum(["live", "in-progress", "planned"]),
+  /** Optional card image; its alt text lives in `work.projects.<slug>.imageAlt` in both dictionaries. */
+  image: projectImageSchema.optional(),
 });
 
 export const skillGroupSchema = z.object({ id: z.string(), items: z.array(z.string()).min(1) });

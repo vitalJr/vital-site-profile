@@ -1,3 +1,5 @@
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { coreStack, experience, learning, projects, skills } from "./profile";
 import { experienceSchema, learningSchema, projectSchema } from "./schema";
@@ -45,5 +47,66 @@ describe("schemas reject bad content", () => {
 
   it("accepts the real data", () => {
     expect(experienceSchema.safeParse(experience).success).toBe(true);
+  });
+});
+
+describe("project image (BR-001, BR-002)", () => {
+  const project = { slug: "p", tags: [], status: "live" };
+  const projectImage = { src: "/images/projects/p-screen.webp", width: 780, height: 1200 };
+  const isValidProject = (projectFields: object) => projectSchema.safeParse({ ...project, ...projectFields }).success;
+
+  it("is optional", () => {
+    expect(isValidProject({})).toBe(true);
+  });
+
+  it("accepts a local file in /images/projects/ with positive integer sizes", () => {
+    expect(isValidProject({ image: projectImage })).toBe(true);
+  });
+
+  it.each([
+    ["a zero width", { width: 0 }],
+    ["a fractional width", { width: 1.5 }],
+    ["a negative height", { height: -1 }],
+    ["an external url", { src: "https://example.com/images/projects/p.webp" }],
+    ["another folder", { src: "/work/p.png" }],
+    ["a relative path", { src: "images/projects/p.webp" }],
+    ["a path that leaves the folder", { src: "/images/projects/../p.webp" }],
+  ])("rejects %s", (_caseName, invalidImageFields) => {
+    expect(isValidProject({ image: { ...projectImage, ...invalidImageFields } })).toBe(false);
+  });
+});
+
+/** Reads the pixel size from a WebP (VP8, VP8L, VP8X) or PNG header. */
+function readImageDimensions(imageBytes: Buffer): { width: number; height: number } {
+  if (imageBytes.toString("ascii", 1, 4) === "PNG") {
+    return { width: imageBytes.readUInt32BE(16), height: imageBytes.readUInt32BE(20) };
+  }
+  const webpChunkType = imageBytes.toString("ascii", 12, 16);
+  if (webpChunkType === "VP8 ") {
+    return { width: imageBytes.readUInt16LE(26) & 0x3fff, height: imageBytes.readUInt16LE(28) & 0x3fff };
+  }
+  if (webpChunkType === "VP8L") {
+    const packedSize = imageBytes.readUInt32LE(21);
+    return { width: (packedSize & 0x3fff) + 1, height: ((packedSize >>> 14) & 0x3fff) + 1 };
+  }
+  if (webpChunkType === "VP8X") {
+    return { width: imageBytes.readUIntLE(24, 3) + 1, height: imageBytes.readUIntLE(27, 3) + 1 };
+  }
+  throw new Error(`Unsupported image format (${webpChunkType})`);
+}
+
+describe("project image files (STEP-03, BR-002, BR-007)", () => {
+  const MAX_PROJECT_IMAGE_BYTES = 200 * 1024;
+  const projectsWithImage = projects.flatMap((project) => ("image" in project ? [project] : []));
+
+  it("there is at least one project with an image", () => {
+    expect(projectsWithImage.length).toBeGreaterThan(0);
+  });
+
+  it.each(projectsWithImage)("$slug: the file exists, is light and matches the declared size", ({ slug, image }) => {
+    const imagePath = join(process.cwd(), "public", image.src);
+    expect(image.src.startsWith(`/images/projects/${slug}-`)).toBe(true);
+    expect(statSync(imagePath).size).toBeLessThanOrEqual(MAX_PROJECT_IMAGE_BYTES);
+    expect(readImageDimensions(readFileSync(imagePath))).toEqual({ width: image.width, height: image.height });
   });
 });

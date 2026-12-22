@@ -137,6 +137,14 @@ export const projects = validate(
   z.array(projectSchema),
   [
     {
+      slug: "prosa",
+      tags: ["React Native", "Expo", "Firebase", "TypeScript"],
+      year: "2026",
+      status: "in-progress",
+      caseStudy: false,
+      image: { src: "/images/projects/prosa-login.webp", width: 780, height: 1200 },
+    },
+    {
       slug: "cross-platform",
       tags: ["React Native", "TanStack Query", "CI/CD"],
       status: "in-progress",

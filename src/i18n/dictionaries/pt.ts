@@ -174,6 +174,13 @@ const pt: Dictionary = {
     comingSoon: "Caso de estudo em breve",
     back: "← Voltar aos projetos",
     projects: {
+      prosa: {
+        title: "Prosa",
+        summary:
+          "App de chat em tempo real para iOS e Android — contactos, conversas e imagens, protegidos por regras de segurança Firebase testadas no emulador.",
+        imageAlt:
+          'Ecrã de início de sessão do Prosa: logótipo da app, campos de email e palavra-passe e botão "Entrar".',
+      },
       "cross-platform": {
         title: "App multiplataforma",
         summary:
