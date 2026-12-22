@@ -2,7 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { coreStack, experience, learning, projects, skills } from "./profile";
-import { experienceSchema, learningSchema, projectSchema } from "./schema";
+import { courseSchema, experienceSchema, learningSchema, projectSchema } from "./schema";
 
 describe("profile data", () => {
   it("has unique keys where they are used as React keys", () => {
@@ -12,6 +12,22 @@ describe("profile data", () => {
     expect(unique(skills.map((s) => s.id))).toBe(true);
     expect(unique(coreStack.map((c) => c.name))).toBe(true);
     expect(unique(learning.topics)).toBe(true);
+  });
+
+  it("lists the in-progress course topics in order (FR-004)", () => {
+    expect(learning.topics).toEqual([
+      "Node.js",
+      "TypeScript",
+      "OpenAI API",
+      "Function Calling",
+      "LangChain",
+      "RAG",
+      "Embeddings",
+      "Pinecone",
+      "ChromaDB",
+      "Hugging Face",
+      "Docker",
+    ]);
   });
 
   it("no longer lists Java", () => {
@@ -47,6 +63,36 @@ describe("schemas reject bad content", () => {
 
   it("accepts the real data", () => {
     expect(experienceSchema.safeParse(experience).success).toBe(true);
+  });
+});
+
+describe("course skills (BR-001 to BR-004)", () => {
+  const completedCourse = { id: "c", title: "C", status: "completed", completedOn: "12/2026" };
+  const isValidCourse = (courseFields: object) =>
+    courseSchema.safeParse({ ...completedCourse, ...courseFields }).success;
+
+  it("are optional", () => {
+    expect(isValidCourse({})).toBe(true);
+  });
+
+  it("accept up to 8 unique kebab-case ids on a completed course", () => {
+    expect(isValidCourse({ skills: ["git-docker"] })).toBe(true);
+    expect(isValidCourse({ skills: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"] })).toBe(true);
+  });
+
+  it.each([
+    ["skills on a course in progress", { status: "in-progress", completedOn: undefined, skills: ["git-docker"] }],
+    ["an empty list", { skills: [] }],
+    ["more than 8 skills", { skills: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"] }],
+    ["a repeated id", { skills: ["git-docker", "git-docker"] }],
+    ["an id with capitals", { skills: ["Git-Docker"] }],
+    ["an id with spaces", { skills: ["git docker"] }],
+  ])("reject %s", (_caseName, invalidCourseFields) => {
+    expect(isValidCourse(invalidCourseFields)).toBe(false);
+  });
+
+  it("accept the real learning data", () => {
+    expect(learningSchema.safeParse(learning).success).toBe(true);
   });
 });
 

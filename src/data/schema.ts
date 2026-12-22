@@ -43,16 +43,34 @@ export const experienceSchema = z
   })
   .refine((roles) => new Set(roles.map((r) => r.id)).size === roles.length, { message: "Duplicate role id" });
 
-export const courseSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  title: z.string().min(1),
-  provider: z.string().optional(),
-  url: z.url().optional(),
-  status: z.enum(["in-progress", "completed"]),
-  /** 0–100. Omit when unknown — the progress bar is then shown as indeterminate. */
-  progress: z.number().min(0).max(100).optional(),
-  completedOn: monthYear.optional(),
-});
+export const MAX_COURSE_SKILLS = 8;
+
+export const courseSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    title: z.string().min(1),
+    provider: z.string().optional(),
+    url: z.url().optional(),
+    status: z.enum(["in-progress", "completed"]),
+    /** 0–100. Omit when unknown — the progress bar is then shown as indeterminate. */
+    progress: z.number().min(0).max(100).optional(),
+    completedOn: monthYear.optional(),
+    /** Skill ids, shown in this order; their text lives in `learning.skills.<id>` in both dictionaries. */
+    skills: z
+      .array(z.string().regex(/^[a-z0-9-]+$/))
+      .min(1)
+      .max(MAX_COURSE_SKILLS)
+      .readonly()
+      .optional(),
+  })
+  .refine((course) => course.skills === undefined || course.status === "completed", {
+    message: "Only completed courses can list skills",
+    path: ["skills"],
+  })
+  .refine((course) => course.skills === undefined || new Set(course.skills).size === course.skills.length, {
+    message: "Duplicate skill id",
+    path: ["skills"],
+  });
 
 export const learningSchema = z.object({
   started: z.string().regex(/^\d{4}$/),

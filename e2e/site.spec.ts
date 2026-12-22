@@ -51,6 +51,53 @@ test.describe("home page", () => {
   });
 });
 
+test.describe("learning section", () => {
+  const learningPages = [
+    {
+      path: "/en",
+      completedTitle: "Recently completed",
+      completedStatus: "Completed · Dec 2026",
+      skillsLabel: "Skills",
+      firstSkill: "AI agent-assisted development with Claude Code",
+      lastSkill: "Git and Docker workflows",
+    },
+    {
+      path: "/pt",
+      completedTitle: "Concluídos recentemente",
+      completedStatus: "Concluído · 12/2026",
+      skillsLabel: "Competências",
+      firstSkill: "Desenvolvimento assistido por agentes de IA com Claude Code",
+      lastSkill: "Fluxos de trabalho com Git e Docker",
+    },
+  ];
+
+  for (const learningPage of learningPages) {
+    test(`shows the course in progress and the completed AI Coder skills on ${learningPage.path}`, async ({ page }) => {
+      await page.goto(learningPage.path);
+      const learningSection = page.locator("section#learning");
+      await expect(learningSection).toContainText("Generative AI for NodeJs: OpenAI, LangChain - TypeScript");
+      await expect(learningSection).not.toContainText("AI Code:");
+      await expect(learningSection.getByText("Node.js", { exact: true })).toBeVisible();
+      await expect(learningSection.getByText("Hugging Face", { exact: true })).toBeVisible();
+      await expect(learningSection.getByRole("heading", { name: learningPage.completedTitle })).toBeVisible();
+      const aiCoderItem = learningSection
+        .getByRole("listitem")
+        .filter({ hasText: "AI Coder: Complete Claude Code & Coding Agents Course" });
+      await expect(aiCoderItem).toContainText(learningPage.completedStatus);
+      const skillItems = aiCoderItem.getByRole("list", { name: learningPage.skillsLabel }).getByRole("listitem");
+      await expect(skillItems).toHaveCount(7);
+      await expect(skillItems.first()).toHaveText(learningPage.firstSkill);
+      await expect(skillItems.last()).toHaveText(learningPage.lastSkill);
+    });
+  }
+
+  test("the CV lists only the course in progress", async ({ page }) => {
+    await page.goto("/en/cv");
+    await expect(page.getByText("Generative AI for NodeJs: OpenAI, LangChain - TypeScript")).toBeVisible();
+    await expect(page.getByText("AI Coder: Complete Claude Code & Coding Agents Course")).toHaveCount(0);
+  });
+});
+
 test.describe("work section", () => {
   const prosaCards = [
     {

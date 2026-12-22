@@ -88,19 +88,47 @@ export const learning = validate(
   learningSchema,
   {
     started: "2026",
-    topics: ["Claude Code", "Coding Agents", "LLMs"],
+    topics: [
+      "Node.js",
+      "TypeScript",
+      "OpenAI API",
+      "Function Calling",
+      "LangChain",
+      "RAG",
+      "Embeddings",
+      "Pinecone",
+      "ChromaDB",
+      "Hugging Face",
+      "Docker",
+    ],
     courses: [
       {
-        id: "ai-code",
-        title: "AI Code: Complete Claude Code & Coding Agents Course",
+        id: "genai-nodejs",
+        title: "Generative AI for NodeJs: OpenAI, LangChain - TypeScript",
         status: "in-progress",
         // progress: 40, // ← set a 0–100 value to show real progress
+      },
+      {
+        id: "ai-code",
+        title: "AI Coder: Complete Claude Code & Coding Agents Course",
+        status: "completed",
+        completedOn: "12/2026",
+        skills: [
+          "agent-assisted-dev",
+          "subagent-orchestration",
+          "hooks-automation",
+          "mcp-integration",
+          "ai-code-review",
+          "cloud-agents",
+          "git-docker",
+        ],
       },
     ],
   } as const,
   "learning",
 );
 export type Course = z.infer<typeof learningSchema>["courses"][number];
+export type CourseSkillId = Extract<(typeof learning.courses)[number], { skills: readonly string[] }>["skills"][number];
 
 // The core stack — highlighted at the top of the Toolkit section.
 export const coreStack = validate(

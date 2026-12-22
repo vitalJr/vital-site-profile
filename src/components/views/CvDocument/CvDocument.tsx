@@ -108,7 +108,11 @@ export default function CvDocument({ lang, t, siteUrl, now = new Date() }: Props
         <section className={styles.section}>
           <h2>{t.cv.learning}</h2>
           <p>
-            {t.learning.field}: {learning.courses.map((c) => c.title).join("; ")}
+            {t.learning.field}:{" "}
+            {learning.courses
+              .filter((course) => course.status === "in-progress")
+              .map((course) => course.title)
+              .join("; ")}
           </p>
         </section>
       </article>
