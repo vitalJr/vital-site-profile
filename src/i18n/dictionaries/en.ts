@@ -93,6 +93,16 @@ const en = {
     course: "Course",
     progress: "{n}% complete",
     completedTitle: "Recently completed",
+    skillsLabel: "Skills",
+    skills: {
+      "agent-assisted-dev": "AI agent-assisted development with Claude Code",
+      "subagent-orchestration": "Subagent orchestration and parallel task execution",
+      "hooks-automation": "Development workflow automation with hooks",
+      "mcp-integration": "Integrating external tools and data via MCP (Model Context Protocol)",
+      "ai-code-review": "AI-assisted code review across front-end, back-end and infrastructure",
+      "cloud-agents": "Remote session management and running agents in the cloud",
+      "git-docker": "Git and Docker workflows",
+    },
     field: "AI Engineering",
     description:
       "Expanding from front-end into AI engineering — learning to build with LLMs, Claude Code and autonomous coding agents.",

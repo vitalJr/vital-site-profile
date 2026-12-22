@@ -93,6 +93,16 @@ const pt: Dictionary = {
     course: "Curso",
     progress: "{n}% concluído",
     completedTitle: "Concluídos recentemente",
+    skillsLabel: "Competências",
+    skills: {
+      "agent-assisted-dev": "Desenvolvimento assistido por agentes de IA com Claude Code",
+      "subagent-orchestration": "Orquestração de subagentes e execução de tarefas em paralelo",
+      "hooks-automation": "Automação do fluxo de desenvolvimento com hooks",
+      "mcp-integration": "Integração de ferramentas e dados externos via MCP (Model Context Protocol)",
+      "ai-code-review": "Revisão de código assistida por IA em front-end, back-end e infraestrutura",
+      "cloud-agents": "Gestão de sessões remotas e execução de agentes na cloud",
+      "git-docker": "Fluxos de trabalho com Git e Docker",
+    },
     field: "AI Engineering",
     description:
       "A expandir do front-end para AI engineering — a aprender a construir com LLMs, Claude Code e agentes de programação autónomos.",

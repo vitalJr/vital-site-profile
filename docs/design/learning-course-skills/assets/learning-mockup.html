@@ -1,0 +1,462 @@
+<!doctype html>
+<!-- Mockup estático (referência visual apenas). Não é código de produção. -->
+<!-- Texto em PT; os textos finais (PT/EN) são do analista/utilizador. -->
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup — Estudos: curso concluído com competências</title>
+    <style id="mockup">
+      :root {
+        --bg: #07080a;
+        --surface: #0f1114;
+        --line: rgba(255, 255, 255, 0.07);
+        --line-2: rgba(255, 255, 255, 0.13);
+        --text: #ececef;
+        --text-2: #b4b7bf;
+        --muted: #8a8f99;
+        --accent: #d4ff3a;
+        --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+        --accent-line: color-mix(in srgb, var(--accent) 35%, transparent);
+        --radius: 18px;
+        --radius-sm: 10px;
+        --container: 1240px;
+        --gutter: clamp(20px, 4vw, 40px);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --mk-sans: Geist, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --mk-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --mk-serif: "Instrument Serif", "Times New Roman", serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 var(--mk-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: 100%;
+        max-width: calc(var(--container) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+      }
+      .section {
+        padding: clamp(64px, 8vw, 120px) 0;
+      }
+      .mono {
+        font-family: var(--mk-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .serif {
+        font-family: var(--mk-serif);
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line-2);
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--mk-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-2);
+        white-space: nowrap;
+      }
+      .tag--accent {
+        border-color: var(--accent-line);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: none;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        font-family: var(--mk-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.02em;
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--accent-line);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      /* SectionHead */
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .label i {
+        width: 48px;
+        height: 1px;
+        background: var(--line-2);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: end;
+        margin-bottom: clamp(48px, 6vw, 80px);
+      }
+      .shead h2 {
+        font-size: clamp(36px, 5.4vw, 72px);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 600;
+      }
+      .shead p {
+        color: var(--text-2);
+        font-size: 17px;
+        max-width: 420px;
+        justify-self: end;
+      }
+
+      /* Learning card (igual ao existente) */
+      .card {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(28px, 4vw, 52px);
+        border-radius: var(--radius);
+        border: 1px solid var(--accent-line);
+        background:
+          repeating-linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--accent) 3%, transparent) 0 1px,
+            transparent 1px 14px
+          ),
+          linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%), var(--surface);
+        box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--accent) 35%, transparent);
+      }
+      .glow {
+        position: absolute;
+        top: -40%;
+        right: -10%;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+        pointer-events: none;
+      }
+      .top {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 18px;
+        margin-bottom: clamp(24px, 3vw, 36px);
+        font-size: 12px;
+      }
+      .grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: end;
+      }
+      .title {
+        font-size: clamp(38px, 5.6vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .desc {
+        color: var(--text-2);
+        font-size: 18px;
+        max-width: 58ch;
+        margin-bottom: 22px;
+      }
+      .course {
+        display: grid;
+        gap: 10px;
+        padding: 22px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line-2);
+        background: rgba(7, 8, 10, 0.6);
+      }
+      .course .mono {
+        font-size: 11px;
+      }
+      .courseTitle {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .progress {
+        position: relative;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--line-2);
+        overflow: hidden;
+      }
+      .bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 40%;
+        border-radius: inherit;
+        background: var(--accent);
+        transform: translateX(60%);
+      }
+
+      .completed {
+        position: relative;
+        margin-top: clamp(28px, 4vw, 44px);
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .completed h4 {
+        margin: 0 0 18px;
+        font-family: var(--mk-mono);
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+
+      /* ===== NOVO: item concluído com competências ===== */
+      .done + .done {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .doneHead {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px 24px;
+      }
+      .doneTitle {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: var(--text);
+        max-width: 60ch;
+      }
+      .doneMeta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+      }
+      .check {
+        display: inline-grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 1px solid var(--accent-line);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .check svg {
+        width: 10px;
+        height: 10px;
+      }
+      .skillsLabel {
+        margin: 22px 0 4px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .skills {
+        counter-reset: skill;
+        display: grid;
+        grid-template-columns: 1fr;
+        column-gap: 40px;
+      }
+      .skills li {
+        counter-increment: skill;
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        align-items: baseline;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--text-2);
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .skills li::before {
+        content: counter(skill, decimal-leading-zero) / "";
+        font-family: var(--mk-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+
+      /* Estado "sem competências" (para comparação) */
+      .plain {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--text-2);
+      }
+
+      @media (min-width: 1080px) {
+        .skills {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-auto-flow: column;
+          grid-template-rows: repeat(var(--rows, 4), auto);
+        }
+      }
+      @media (max-width: 900px) {
+        .grid,
+        .shead {
+          grid-template-columns: 1fr;
+        }
+        .shead {
+          gap: 22px;
+        }
+        .shead p {
+          justify-self: start;
+        }
+      }
+      @media (max-width: 639px) {
+        .doneMeta {
+          order: -1;
+        }
+        .skills li {
+          grid-template-columns: 24px minmax(0, 1fr);
+          gap: 10px;
+          font-size: 15px;
+        }
+      }
+      @media print {
+        .card {
+          background: none;
+          box-shadow: none;
+          border-color: #999;
+        }
+        .glow {
+          display: none;
+        }
+        .skills li {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="learning" class="section">
+      <div class="container">
+        <div class="label mono"><span class="accent">02</span><i></i><span class="muted">A estudar agora</span></div>
+        <div class="shead">
+          <h2>Sempre a estudar,<br /><span class="serif muted">sempre a entregar.</span></h2>
+          <p>O que estou a estudar neste momento — aprendizagem autónoma, fora do trabalho com clientes.</p>
+        </div>
+
+        <div class="card">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="top">
+            <span class="tag tag--accent"><span class="dot"></span> Em curso</span>
+            <span class="mono muted">Desde 2026</span>
+          </div>
+
+          <div class="grid">
+            <div>
+              <h3 class="title">AI Engineering</h3>
+              <p class="desc">
+                A expandir do front-end para AI engineering — a aprender a construir com LLMs, Claude Code e agentes de
+                programação autónomos.
+              </p>
+              <div class="chips">
+                <span class="chip">Claude Code</span><span class="chip">Coding Agents</span
+                ><span class="chip">LLMs</span><span class="chip">OpenAI</span><span class="chip">LangChain</span>
+              </div>
+            </div>
+            <ul class="courses">
+              <li class="course">
+                <span class="mono muted">Curso</span>
+                <p class="courseTitle">Generative AI for NodeJs: OpenAI, LangChain - TypeScript</p>
+                <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+                <span class="mono accent">Em curso</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="completed">
+            <h4>Concluídos recentemente</h4>
+            <ul>
+              <li class="done">
+                <div class="doneHead">
+                  <p class="doneTitle">AI Coder: Complete Claude Code &amp; Coding Agents Course</p>
+                  <span class="doneMeta mono muted">
+                    <span class="check" aria-hidden="true"
+                      ><svg
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M2.5 6.2 5 8.6l4.5-5" /></svg
+                    ></span>
+                    <span>Concluído · 12/2026</span>
+                  </span>
+                </div>
+                <p class="skillsLabel mono" id="learning-ai-coder-skills">Competências</p>
+                <ul class="skills" aria-labelledby="learning-ai-coder-skills" style="--rows: 4">
+                  <li>Desenvolvimento assistido por agentes de IA com Claude Code</li>
+                  <li>Orquestração de subagentes e execução de tarefas em paralelo</li>
+                  <li>Automação do fluxo de desenvolvimento com hooks</li>
+                  <li>Integração de ferramentas e dados externos via MCP (Model Context Protocol)</li>
+                  <li>Revisão de código assistida por IA em front-end, back-end e infraestrutura</li>
+                  <li>Gestão de sessões remotas e execução de agentes na cloud</li>
+                  <li>Fluxos de trabalho com Git e Docker</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

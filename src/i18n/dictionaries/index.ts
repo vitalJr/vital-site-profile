@@ -1,7 +1,7 @@
 import type { Locale } from "../config";
 import en, { type Dictionary } from "./en";
 import pt from "./pt";
-import type { PrincipleId, ProjectSlug, RoleId, SkillGroupId, CoreNoteId } from "@/data/profile";
+import type { CoreNoteId, CourseSkillId, PrincipleId, ProjectSlug, RoleId, SkillGroupId } from "@/data/profile";
 import type { SectionId } from "@/config/sections";
 
 export type { Dictionary };
@@ -20,3 +20,4 @@ void assert<Covers<SkillGroupId, Dictionary["stack"]["groups"]>>();
 void assert<Covers<CoreNoteId, Dictionary["stack"]["notes"]>>();
 void assert<Covers<PrincipleId, Dictionary["about"]["principles"]>>();
 void assert<Covers<SectionId, Dictionary["nav"]["labels"]>>();
+void assert<Covers<CourseSkillId, Dictionary["learning"]["skills"]>>();

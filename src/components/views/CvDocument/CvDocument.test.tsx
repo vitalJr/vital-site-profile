@@ -27,4 +27,11 @@ describe("CvDocument", () => {
     const { container } = render(<CvDocument lang="en" t={en} {...props} />);
     expect(container.textContent).not.toMatch(/\bJava\b/);
   });
+
+  it("lists only the courses in progress under currently learning", () => {
+    render(<CvDocument lang="en" t={en} {...props} />);
+    const learningSection = screen.getByRole("heading", { name: en.cv.learning }).closest("section");
+    expect(learningSection).toHaveTextContent("Generative AI for NodeJs: OpenAI, LangChain - TypeScript");
+    expect(learningSection).not.toHaveTextContent("AI Coder: Complete Claude Code & Coding Agents Course");
+  });
 });
