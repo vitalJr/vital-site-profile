@@ -174,6 +174,12 @@ const en = {
     comingSoon: "Case study coming soon",
     back: "← Back to all work",
     projects: {
+      prosa: {
+        title: "Prosa",
+        summary:
+          "Real-time chat app for iOS and Android — contacts, conversations and images, secured by Firebase rules tested in the emulator.",
+        imageAlt: 'Prosa sign-in screen: app logo, email and password fields and a "Sign in" button.',
+      },
       "cross-platform": {
         title: "Cross-platform app",
         summary: "A deep-dive into a cross-platform product: architecture, state strategy and release pipeline.",

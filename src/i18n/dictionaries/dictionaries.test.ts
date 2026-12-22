@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dictionaries } from ".";
+import { projects } from "@/data/profile";
 
 /** Flattens an object into "a.b.c" paths, treating arrays as leaves with their length. */
 function shape(value: unknown, prefix = ""): string[] {
@@ -24,6 +25,18 @@ describe("dictionaries", () => {
       };
       walk(dict, locale);
       expect(empty).toEqual([]);
+    }
+  });
+
+  it("has alt text in every language for each project image (BR-003)", () => {
+    const MAX_IMAGE_ALT_LENGTH = 150;
+    const projectsWithImage = projects.filter((project) => "image" in project);
+    for (const [locale, dictionary] of Object.entries(dictionaries)) {
+      for (const { slug } of projectsWithImage) {
+        const projectCopy: { imageAlt?: string } = dictionary.work.projects[slug];
+        expect(projectCopy.imageAlt?.trim(), `${locale}.work.projects.${slug}.imageAlt`).toBeTruthy();
+        expect(projectCopy.imageAlt?.length ?? 0).toBeLessThanOrEqual(MAX_IMAGE_ALT_LENGTH);
+      }
     }
   });
 });

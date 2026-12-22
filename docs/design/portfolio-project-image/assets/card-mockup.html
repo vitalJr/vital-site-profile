@@ -1,0 +1,317 @@
+<!doctype html>
+<!-- Mockup estático (referência visual apenas). Não é código de produção. -->
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup — cartão de projeto com imagem</title>
+    <style>
+      :root {
+        --bg: #07080a;
+        --bg-2: #0b0c0f;
+        --surface: #0f1114;
+        --surface-2: #14171b;
+        --line: rgba(255, 255, 255, 0.07);
+        --line-2: rgba(255, 255, 255, 0.13);
+        --text: #ececef;
+        --text-2: #b4b7bf;
+        --muted: #8a8f99;
+        --accent: #d4ff3a;
+        --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+        --accent-line: color-mix(in srgb, var(--accent) 35%, transparent);
+        --radius: 18px;
+        --radius-sm: 10px;
+        --gutter: clamp(20px, 4vw, 40px);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h3,
+      p,
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .container {
+        max-width: calc(1240px + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: 64px var(--gutter);
+      }
+      .mono {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .label {
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line-2);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 11px;
+        color: var(--text-2);
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+      .dot--live {
+        background: var(--accent);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 11.5px;
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--line-2);
+        color: var(--text-2);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .work {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 1080px) {
+        .work {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .work {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .project {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--bg-2);
+        overflow: hidden;
+        transition:
+          border-color 0.4s,
+          transform 0.5s var(--ease);
+      }
+      .project:hover {
+        border-color: var(--line-2);
+        transform: translateY(-6px);
+      }
+      .visual {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        background:
+          repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 14px),
+          radial-gradient(120% 120% at 100% 100%, var(--accent-soft), transparent 55%), var(--surface);
+      }
+      .num {
+        position: absolute;
+        left: 22px;
+        bottom: -0.18em;
+        font-size: clamp(96px, 10vw, 150px);
+        font-weight: 700;
+        letter-spacing: -0.07em;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+        transition:
+          -webkit-text-stroke-color 0.4s,
+          transform 0.6s var(--ease);
+      }
+      .project:hover .num {
+        -webkit-text-stroke-color: var(--accent);
+        transform: translateY(-6px);
+      }
+      .lines {
+        position: absolute;
+        right: 22px;
+        top: 22px;
+        display: grid;
+        gap: 7px;
+        width: 38%;
+      }
+      .lines i {
+        height: 7px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .lines i:nth-child(2) {
+        width: 72%;
+      }
+      .lines i:nth-child(3) {
+        width: 46%;
+        background: var(--accent-line);
+      }
+
+      /* --- NOVO: moldura de telemóvel (variante com imagem) --- */
+      .device {
+        position: absolute;
+        top: 12%;
+        right: 10%;
+        width: 38%;
+        aspect-ratio: 13 / 20;
+        padding: 5px;
+        border-radius: 26px 26px 0 0;
+        background: var(--surface-2);
+        box-shadow:
+          0 0 0 1px var(--line-2),
+          0 30px 60px -20px rgba(0, 0, 0, 0.8);
+        transition: transform 0.6s var(--ease);
+      }
+      .device img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 21px 21px 0 0;
+      }
+      .project:hover .device {
+        transform: translateY(-8px);
+      }
+
+      .body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: 1;
+        padding: 24px 24px 26px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .title {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      .summary {
+        color: var(--text-2);
+        font-size: 15px;
+        flex: 1;
+      }
+      .cta {
+        margin-top: 6px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <p class="mono label">05 —— Projetos</p>
+      <ul class="work">
+        <li>
+          <article class="project">
+            <div class="visual">
+              <span class="num" aria-hidden="true">01</span>
+              <div class="device">
+                <img
+                  src="../../../../public/images/projects/prosa-login.webp"
+                  width="780"
+                  height="1200"
+                  alt="[Ecrã de início de sessão da app Prosa num telemóvel]"
+                />
+              </div>
+            </div>
+            <div class="body">
+              <div class="mono meta">
+                <span class="tag"><span class="dot dot--live"></span>Em curso</span>
+              </div>
+              <h3 class="title">Prosa</h3>
+              <p class="summary">
+                [Resumo: app mobile de conversas em tempo real — 1 a 2 frases, máx. 140 caracteres.]
+              </p>
+              <div class="chips">
+                <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Firebase</span
+                ><span class="chip">TypeScript</span><span class="chip">Zod</span>
+              </div>
+              <span class="mono cta">[CTA do cartão sem link — a definir]</span>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="project">
+            <div class="visual" aria-hidden="true">
+              <span class="num">02</span>
+              <div class="lines"><i></i><i></i><i></i></div>
+            </div>
+            <div class="body">
+              <div class="mono meta">
+                <span class="tag"><span class="dot dot--live"></span>Em curso</span>
+              </div>
+              <h3 class="title">App multiplataforma</h3>
+              <p class="summary">
+                Análise detalhada de um produto multiplataforma: arquitetura, estratégia de estado e pipeline de
+                lançamento.
+              </p>
+              <div class="chips">
+                <span class="chip">React Native</span><span class="chip">TanStack Query</span
+                ><span class="chip">CI/CD</span>
+              </div>
+              <span class="mono cta">Caso de estudo em breve</span>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="project">
+            <div class="visual" aria-hidden="true">
+              <span class="num">03</span>
+              <div class="lines"><i></i><i></i><i></i></div>
+            </div>
+            <div class="body">
+              <div class="mono meta">
+                <span class="tag"><span class="dot"></span>Em breve</span>
+              </div>
+              <h3 class="title">App web type-safe</h3>
+              <p class="summary">App web baseada num design system, com contratos de dados tipados de ponta a ponta.</p>
+              <div class="chips">
+                <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Zod</span>
+              </div>
+              <span class="mono cta">Caso de estudo em breve</span>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

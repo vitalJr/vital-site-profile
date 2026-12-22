@@ -51,6 +51,42 @@ test.describe("home page", () => {
   });
 });
 
+test.describe("work section", () => {
+  const prosaCards = [
+    {
+      path: "/en",
+      status: "In progress",
+      imageAlt: 'Prosa sign-in screen: app logo, email and password fields and a "Sign in" button.',
+    },
+    {
+      path: "/pt",
+      status: "Em curso",
+      imageAlt: 'Ecrã de início de sessão do Prosa: logótipo da app, campos de email e palavra-passe e botão "Entrar".',
+    },
+  ];
+
+  for (const { path, status, imageAlt } of prosaCards) {
+    test(`${path} shows Prosa first with a loaded screenshot (FR-001, FR-002)`, async ({ page }) => {
+      await page.goto(path);
+      const firstProjectCard = page.locator("section#work li").first();
+      await expect(firstProjectCard.getByRole("heading", { level: 3 })).toHaveText("Prosa");
+      await expect(firstProjectCard.getByText(status)).toBeVisible();
+      await expect(firstProjectCard.getByText("Case study coming soon")).toHaveCount(0);
+      await expect(firstProjectCard.getByText("Caso de estudo em breve")).toHaveCount(0);
+
+      const screenshot = firstProjectCard.getByRole("img", { name: imageAlt });
+      await screenshot.scrollIntoViewIfNeeded();
+      await expect(screenshot).toBeVisible();
+      await expect.poll(() => screenshot.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+
+      const hasHorizontalScroll = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(hasHorizontalScroll).toBe(false);
+    });
+  }
+});
+
 test.describe("desktop only", () => {
   test.skip(({ isMobile }) => isMobile, "keyboard shortcut and palette trigger are desktop features");
 
@@ -95,6 +131,8 @@ test("Open Graph images are PNGs", async ({ request }) => {
 });
 
 test("sitemap and robots are served", async ({ request }) => {
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("/pt/cv");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/pt/cv");
+  expect(sitemap).not.toContain("/work/prosa");
   expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
 });
